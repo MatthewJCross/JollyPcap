@@ -1,0 +1,25 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+*.sys
+*.cat
+*.cer
+*.pfx
+
+# Additional local build and IDE files
+*.VC.db
+*.VC.db-shm
+*.VC.db-wal
+*.ipch
+*.tlog
+*.obj
+*.ilk
+*.idb
+*.exe
+*.dll
+*.lib
+/TestResults/
+/jpcap-tests

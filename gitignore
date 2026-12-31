@@ -1,0 +1,118 @@
+# Visual Studio / MSBuild (C#, C and C++)
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.db-shm
+*.VC.db-wal
+*.VC.opendb
+*.ncb
+*.sdf
+*.opensdf
+ipch/
+*.ipch
+*.aps
+
+# Build output and intermediate directories
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Rr]elease[Dd]ebug/
+[Rr]elWithDebInfo/
+[Mm]inSizeRel/
+x64/
+x86/
+[Aa][Rr][Mm]64/
+[Bb]uild/
+out/
+artifacts/
+publish/
+
+# Native C / C++ compiler and linker output
+*.o
+*.obj
+*.lo
+*.pch
+*.gch
+*.pdb
+*.idb
+*.ilk
+*.iobj
+*.ipdb
+*.exp
+*.tlog
+*.lastbuildstate
+*.bsc
+*.sbr
+*.res
+*.dmp
+
+# Windows Driver Kit generated packages / private signing keys
+*.sys
+*.cat
+*.pfx
+*.p12
+*.pvk
+*.snk
+
+# .NET / NuGet generated files
+packages/
+*.nupkg
+*.snupkg
+*.nuget.props
+*.nuget.targets
+project.assets.json
+project.nuget.cache
+
+# Test and code coverage results
+TestResults/
+BenchmarkDotNet.Artifacts/
+coverage/
+coverage.info
+*.coverage
+*.coveragexml
+*.trx
+
+# CMake local/generated files
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+CMakeUserPresets.json
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+.ninja_deps
+.ninja_log
+
+# IDE extensions and local settings
+_ReSharper*/
+*.DotSettings.user
+.idea/
+
+# Logs, temporary files and OS metadata
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local environment configuration
+.env
+.env.local
+.env.*.local
+
+# JollyPcap portable test executable
+/jpcap-tests
+
+# Do not globally ignore DLL, LIB, EXE, A or SO files.
+# Build directories above exclude compiled outputs, while allowing
+# intentional third-party binaries in a Libraries directory.
+# Keep .sln, .slnx, .csproj, .vcxproj, .filters, .inf, .hint,
+# source files, sample PCAP captures and documentation under version control.

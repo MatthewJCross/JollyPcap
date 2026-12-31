@@ -1,0 +1,62 @@
+; Optional NDIS transport filter. Passive capture plus fixed read-only probe.
+[Version]
+Signature="$Windows NT$"
+Class=NetService
+ClassGuid={4D36E974-E325-11CE-BFC1-08002BE10318}
+Provider=%Provider%
+DriverVer=12/31/2026,0.6.0.1
+CatalogFile=JollyPcap.cat
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTamd64.10.0...19041
+
+[Models.NTamd64.10.0...19041]
+%Description%=Install,Jolly_Pcap
+
+[Install]
+Characteristics=0x40000
+NetCfgInstanceId="{715C770A-0EF8-4273-B80E-6657C577C0ED}"
+AddReg=Install.Ndi
+CopyFiles=Driver.Copy
+
+[Install.Ndi]
+HKR,Ndi,Service,,"JollyPcap"
+HKR,Ndi,CoServices,0x00010000,"JollyPcap"
+HKR,Ndi,HelpText,,%Description%
+; Modifying filter (2), optional (2), required to originate a diagnostic frame.
+HKR,Ndi,FilterClass,,"diagnostic"
+HKR,Ndi,FilterType,0x00010001,2
+HKR,Ndi,FilterRunType,0x00010001,2
+HKR,Ndi\Interfaces,UpperRange,,"noupper"
+HKR,Ndi\Interfaces,LowerRange,,"nolower"
+HKR,Ndi\Interfaces,FilterMediaTypes,,"ethernet"
+
+[Install.Services]
+AddService=JollyPcap,,ServiceInstall
+
+[ServiceInstall]
+DisplayName=%Description%
+Description=%Description%
+ServiceType=1
+StartType=1
+ErrorControl=1
+ServiceBinary=%12%\JollyPcap.sys
+LoadOrderGroup=NDIS
+
+[SourceDisksNames]
+1=%DiskName%,,,
+
+[SourceDisksFiles]
+JollyPcap.sys=1
+
+[DestinationDirs]
+Driver.Copy=12
+
+[Driver.Copy]
+JollyPcap.sys
+
+[Strings]
+Provider="Jolly"
+Description="JollyPcap Transport Filter"
+DiskName="JollyPcap Driver Package"
